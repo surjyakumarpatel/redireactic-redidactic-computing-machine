@@ -43,7 +43,6 @@
       flex: 1;
     }
 
-    /* Header Section */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -109,7 +108,6 @@
       box-shadow: 0 0 8px #F59E0B;
     }
 
-    /* Search Bar */
     .search-box {
       position: relative;
       margin-bottom: 24px;
@@ -141,7 +139,6 @@
       pointer-events: none;
     }
 
-    /* Section Label */
     .section-header {
       display: flex;
       justify-content: space-between;
@@ -154,7 +151,6 @@
       color: var(--text-muted);
     }
 
-    /* App Grid */
     .app-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -236,7 +232,6 @@
       transform: translateX(3px);
     }
 
-    /* Future Slot Card */
     .placeholder-card {
       border: 1px dashed rgba(255, 255, 255, 0.14);
       background: rgba(17, 24, 39, 0.35);
@@ -271,7 +266,6 @@
 <body>
 
   <div class="wrapper">
-    <!-- Top Header -->
     <div class="top-bar">
       <div class="brand">
         <div class="brand-logo">SK</div>
@@ -286,7 +280,6 @@
       </div>
     </div>
 
-    <!-- Search Filter -->
     <div class="search-box">
       <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="8"></circle>
@@ -295,10 +288,9 @@
       <input type="text" id="searchInput" placeholder="Search tools..." autocomplete="off">
     </div>
 
-    <!-- Apps Section -->
     <div class="section-header">
       <span>Applications</span>
-      <span id="appCount">2 Tools</span>
+      <span id="appCount">3 Tools</span>
     </div>
 
     <div class="app-grid" id="appGrid"></div>
@@ -309,18 +301,13 @@
   </footer>
 
   <script>
-    // =========================================================================
-    // [APPS CONFIGURATION]
-    // Future mein koi bhi naya app jodne ke liye bas niche diye gaye format mein
-    // ek naya { ... } block copy-paste karein.
-    // =========================================================================
     const MY_APPS = [
       {
         name: "Vid2Audio Converter",
         tag: "Media",
         desc: "Extract high-quality MP3 audio from video files offline.",
         url: "https://surjyakumarpatel.github.io/vid2audio/",
-        accent: "#8B5CF6", // Purple theme
+        accent: "#8B5CF6",
         iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>`
       },
       {
@@ -328,7 +315,7 @@
         tag: "Utility",
         desc: "Compress and optimize documents & images quickly.",
         url: "https://surjyakumarpatel.github.io/File-Size-Reducer-Tool-Enhancements/",
-        accent: "#2563EB", // Blue theme
+        accent: "#2563EB",
         iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>`
       },
       {
@@ -339,19 +326,6 @@
         accent: "#EF4444",
         iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>`
       }
-      /* -----------------------------------------------------------------------
-       * FUTURE APP TEMPLATE (Jab naya app add karna ho, upar wale '}' ke baad
-       * comma ',' lagayein aur niche wale code ko uncomment/paste karein):
-       *
-      ,{
-        name: "Naye App Ka Naam",
-        tag: "Category",
-        desc: "Is app ka chhota description yahan likhein.",
-        url: "https://surjyakumarpatel.github.io/nayi-repo-ka-naam/",
-        accent: "#10B981",
-        iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"></rect></svg>`
-      }
-       * ----------------------------------------------------------------------- */
     ];
 
     const appGrid = document.getElementById('appGrid');
@@ -373,7 +347,7 @@
       filtered.forEach(app => {
         const card = document.createElement('a');
         card.className = 'app-card';
-        card.href = app.url; // Same standalone app window mein open hoga
+        card.href = app.url;
 
         card.innerHTML = `
           <div class="app-icon" style="background: ${app.accent}20; color: ${app.accent};">
@@ -393,7 +367,6 @@
         appGrid.appendChild(card);
       });
 
-      // Future App Slot (Only shown when not searching)
       if (!query) {
         const slot = document.createElement('div');
         slot.className = 'placeholder-card';
@@ -411,7 +384,6 @@
     searchInput.addEventListener('input', (e) => renderApps(e.target.value));
     renderApps();
 
-    // Online / Offline Status Indicator
     function updateNetworkStatus() {
       const dot = document.getElementById('statusDot');
       const text = document.getElementById('statusText');
@@ -427,7 +399,6 @@
     window.addEventListener('offline', updateNetworkStatus);
     updateNetworkStatus();
 
-    // Register Offline Service Worker
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js');
     }
